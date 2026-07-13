@@ -1,0 +1,24 @@
+name: Build CVPR 2026 paper archive
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate papers
+        run: bash scripts/download_cvpr2026.sh
+      - name: Upload archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: CVPR2026-world-model-4D-papers
+          path: output/CVPR2026_world_model_4D_all_papers.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
